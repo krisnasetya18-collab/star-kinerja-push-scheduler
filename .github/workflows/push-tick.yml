@@ -1,0 +1,21 @@
+name: STAR KINERJA push tick
+
+on:
+  schedule:
+    # Setiap 15 menit (UTC). Server memilih waktu setempat tiap pengguna.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Panggil endpoint notifikasi
+        run: |
+          curl --fail --silent --show-error --max-time 30 --retry 2 --retry-delay 5 \
+            "https://star-kinerja.freebuff.site/api/push/tick"
+          echo
