@@ -2,8 +2,8 @@ name: STAR KINERJA push tick
 
 on:
   schedule:
-    # Setiap 15 menit (UTC). Server memilih waktu setempat tiap pengguna.
-    - cron: "*/15 * * * *"
+    # Setiap 5 menit (UTC). Server memilih waktu setempat tiap pengguna.
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
